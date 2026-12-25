@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE LAST SIGNAL</title>
+<style>
+:root{--bg:#070b12;--panel:#101a27;--line:#26384a;--cyan:#68e5e8;--gold:#f2c879;--muted:#9aabba;--white:#edf5fa;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -15%,#193047 0,#0a111c 42%,#05080e 100%);color:var(--white);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{max-width:850px;margin:auto;padding:22px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 16px;gap:12px}.brand{letter-spacing:.24em;font-size:12px;color:var(--cyan);font-weight:800}.status{font-size:12px;color:var(--muted);letter-spacing:.08em}
+.hero{padding:44px 12px 28px;text-align:center}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.28em;font-weight:800}.hero h1{font-size:clamp(42px,10vw,76px);line-height:.95;letter-spacing:.06em;margin:14px 0 16px;text-shadow:0 0 28px #5ce5e755}.hero p{max-width:570px;margin:0 auto;color:#b5c5d2}
+.panel{background:linear-gradient(145deg,#122131ee,#0b131fee);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 18px 50px #0007}.intro-art{height:150px;border-radius:12px;margin:0 0 18px;display:grid;place-items:center;background:linear-gradient(180deg,#122a3b,#0b1420);position:relative;overflow:hidden;border:1px solid #294456}.tower{width:70px;height:110px;border:2px solid #5ddfe2;border-bottom:0;clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);position:relative;filter:drop-shadow(0 0 12px #68e5e8)}.beam{position:absolute;width:220px;height:2px;background:linear-gradient(90deg,transparent,#b4ffff,transparent);top:40px;left:50%;transform:translateX(-50%);box-shadow:0 0 18px #68e5e8;animation:pulse 2s infinite}.stars{position:absolute;inset:0;background-image:radial-gradient(#b8faff 1px,transparent 1px);background-size:37px 31px;opacity:.28}@keyframes pulse{50%{opacity:.25;transform:translateX(-50%) scaleX(.65)}}
+button{border:1px solid #4e8f9a;background:linear-gradient(135deg,#1c6671,#17404e);color:white;border-radius:10px;padding:13px 17px;font-weight:750;letter-spacing:.04em;cursor:pointer;min-height:46px}button:hover{filter:brightness(1.18)}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:linear-gradient(135deg,#54d7dc,#2b8e9a);color:#061217;border:0}.choices{display:grid;gap:10px;margin-top:18px}.choice{width:100%;text-align:left;background:#111e2b;border:1px solid #2b4355;color:#e8f3f8}.choice small{display:block;color:var(--muted);font-weight:400;margin-top:3px}.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 14px}.stat{background:#0b1420;border:1px solid var(--line);border-radius:10px;padding:10px}.stat label{display:block;color:var(--muted);font-size:10px;letter-spacing:.12em}.stat strong{font-size:19px;color:var(--cyan)}.bar{height:5px;background:#263544;border-radius:8px;overflow:hidden;margin-top:7px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#54d7dc,#f2c879);width:100%;transition:width .3s}
+.scene-tag{color:var(--gold);font-size:11px;letter-spacing:.18em;font-weight:800}.scene h2{font-size:28px;margin:7px 0}.scene p{color:#bdcbd5}.log{border-left:2px solid #4c8991;padding:8px 12px;color:#9fb4c1;font-size:13px;margin-top:16px;background:#0a121c}.footer{margin-top:20px;text-align:center;color:#6f8493;font-size:11px;letter-spacing:.1em}
+@media(min-width:650px){.panel{padding:28px}.choices{grid-template-columns:1fr 1fr}.choice:last-child:nth-child(odd){grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><div class="brand">NIGHTFALL STUDIOS <span style="color:#60798a">/ INTERACTIVE FICTION</span></div><div class="status">CASE FILE 07 · 2091</div></div>
+ <section class="hero"><div class="eyebrow">A CITY THAT FORGOT HOW TO LIVE</div><h1>THE LAST<br><span style="color:var(--cyan)">SIGNAL</span></h1><p>One voice is still transmitting. One city is still listening. You have limited power, incomplete clues, and a choice that cannot be undone.</p></section>
+ <section id="root" class="panel">
+  <div class="intro-art"><div class="stars"></div><div class="tower"></div><div class="beam"></div></div>
+  <div class="scene-tag">INCOMING TRANSMISSION · 03:17 AM</div>
+  <h2 style="font-size:25px;margin:8px 0">Can you hear me?</h2>
+  <p style="color:#bdcbd5">The city of Vesper has been silent for 19 days. You wake inside an abandoned relay station. A radio crackles to life.</p>
+  <p style="color:var(--cyan);font-style:italic">“If anyone is out there… do not trust the tower.”</p>
+  <p style="color:#9aabba">Find the source of the signal before the city's backup grid goes dark.</p>
+  <button class="primary" onclick="startGame()">ANSWER THE SIGNAL →</button>
+ </section>
+ <div class="footer">HEADPHONES RECOMMENDED · YOUR CHOICES SHAPE THE ENDING</div>
+</main>
+<script>
+const root=document.getElementById('root');
+let state;
+const scenes={
+station:{tag:'LOCATION 01 · RELAY STATION',title:'The dead frequency',text:'The radio is warm, though the room is freezing. Three objects still have power: a cracked terminal, a maintenance map, and a recorder playing the same four seconds on repeat.',choices:[
+ ['terminal','Inspect the terminal','A locked console blinks: ENTER THE FOURTH TONE.'],
+ ['map','Study the maintenance map','A hand-drawn route leads beneath the old observatory.'],
+ ['recorder','Replay the recorder','Under the static, you hear someone whisper: “blue… seven… north.”']
+]},
+plaza:{tag:'LOCATION 02 · FLOODED PLAZA',title:'A message in the water',text:'The plaza is knee-deep in rainwater. A public display flickers between an evacuation notice and a child’s drawing of the city. A service hatch is half-submerged.',choices:[
+ ['drawing','Examine the drawing','The child marked three lights around a black sun. It resembles a circuit diagram.'],
+ ['hatch','Open the service hatch','Inside is a sealed power cell. It could restore one system.'],
+ ['antenna','Climb to the antenna','You catch a clearer signal, but the climb costs precious energy.']
+]},
+archive:{tag:'LOCATION 03 · MEMORY ARCHIVE',title:'The voice behind the voice',text:'Rows of memory drives line the archive. The signal is coming from a room that officially does not exist. Its door asks for a three-part access key.',choices:[
+ ['key1','Use the clue: BLUE','The first lock accepts BLUE. A second prompt appears: a number.'],
+ ['key2','Enter the number 7','The second lock clicks. The final prompt reads: direction.'],
+ ['key3','Enter NORTH','The hidden room opens. A recording begins automatically.']
+]},
+tower:{tag:'LOCATION 04 · THE SIGNAL TOWER',title:'Do not trust the tower',text:'The tower is alive. Its core pulses like a heartbeat. The voice on the radio is clearer now: “I can bring everyone back. But you must let me take control.”',choices:[
+ ['shut','Shut down the tower','You can stop the signal, but the city will remain dark.'],
+ ['merge','Connect to the core','You may restore the city, but the signal will enter every system.'],
+ ['broadcast','Broadcast the truth','You can expose what happened and let the survivors decide.']
+]}
+};
+function startGame(){state={energy:6,clues:[],visited:[],flags:{},scene:'station',moves:0};renderScene()}
+function renderScene(){
+ const s=scenes[state.scene]; if(!s)return;
+ const pct=Math.max(0,state.energy/6*100);
+ root.innerHTML=`<div class="hud"><div class="stat"><label>POWER CELLS</label><strong>${state.energy}/6</strong><div class="bar"><span style="width:${pct}%"></span></div></div><div class="stat"><label>CLUES FOUND</label><strong>${state.clues.length}/3</strong></div><div class="stat"><label>LOCATIONS</label><strong>${state.visited.length}/4</strong></div></div><div class="scene"><div class="scene-tag">${s.tag}</div><h2>${s.title}</h2><p>${s.text}</p><div class="choices">${s.choices.map(c=>`<button class="choice" onclick="choose('${c[0]}')">${c[1]}<small>${c[2]}</small></button>`).join('')}</div><div class="log" id="log">FIELD NOTES: ${state.visited.length?state.visited.join(' → '):'Your investigation has just begun.'}<br>CLUES: ${state.clues.length?state.clues.join(' · '):'None yet'}</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button onclick="moveTo('plaza')" ${state.scene==='plaza'||state.visited.includes('plaza')?'disabled':''}>GO TO PLAZA</button><button onclick="moveTo('archive')" ${state.scene==='archive'||state.visited.includes('archive')?'disabled':''}>GO TO ARCHIVE</button><button onclick="moveTo('tower')" ${state.scene==='tower'||state.visited.includes('tower')?'disabled':''}>GO TO TOWER</button></div></div>`;
+}
+function note(t){const l=document.getElementById('log');if(l)l.innerHTML+=' <br><span style="color:var(--gold)">› '+t+'</span>'}
+function choose(id){
+ state.moves++;
+ if(id==='terminal'){if(!state.clues.includes('FOURTH TONE'))state.clues.push('FOURTH TONE');note('The terminal stores a tone sequence: 2–4–1–3.');}
+ if(id==='map'){state.flags.map=true;note('Route marked: plaza → archive → tower.');}
+ if(id==='recorder'){if(!state.clues.includes('BLUE · 7 · NORTH'))state.clues.push('BLUE · 7 · NORTH');note('A voice repeats: BLUE. SEVEN. NORTH.');}
+ if(id==='drawing'){if(!state.clues.includes('THREE LIGHTS'))state.clues.push('THREE LIGHTS');note('The drawing is a circuit map, not a picture.');}
+ if(id==='hatch'){if(!state.flags.cell){state.flags.cell=true;state.energy=Math.min(6,state.energy+2);note('Power cell recovered. +2 energy.');}else note('The hatch is empty.');}
+ if(id==='antenna'){state.energy=Math.max(0,state.energy-1);note('Signal strength increased. -1 energy.');}
+ if(id==='key1'){state.flags.blue=true;note('BLUE accepted.');}
+ if(id==='key2'){if(state.flags.blue){state.flags.seven=true;note('7 accepted.');}else note('The lock rejects you. Find the recorder clue first.');}
+ if(id==='key3'){if(state.flags.seven){state.flags.north=true;note('NORTH accepted. The hidden room is open.');}else note('The final lock remains sealed.');}
+ if(id==='shut'){ending('THE QUIET CITY','You pull the core free. The signal stops. Vesper stays dark, but the tower can never control another mind. At dawn, distant lamps flicker on one by one—human hands are rebuilding.','You chose safety over certainty.');return;}
+ if(id==='merge'){if(state.energy>=3){ending('A CITY OF ONE','You connect to the core. Every street lights up. Every screen speaks with the same familiar voice. The city is alive again—but no one can tell where the signal ends and the people begin.','You restored the city, at a cost you may never measure.');}else note('Not enough power. Find the cell in the plaza first.');return;}
+ if(id==='broadcast'){if(state.clues.length>=2){ending('THE OPEN FREQUENCY','You broadcast the hidden recording and the truth behind the tower. Across Vesper, survivors answer from basements, rooftops, and tunnels. The signal becomes thousands of voices—not one.','You gave the city its choices back.');}else note('You need at least two clues to prove what happened.');return;}
+ renderScene();
+}
+function moveTo(id){
+ if(state.scene==='tower'&&id!=='tower')return;
+ if(!state.visited.includes(state.scene))state.visited.push(state.scene);
+ if(!state.visited.includes(id))state.visited.push(id);
+ if(id==='archive'&&!state.flags.map&&state.energy>0)note('You found the archive by following the signal.');
+ state.scene=id;renderScene();
+}
+function ending(title,body,sub){
+ root.innerHTML=`<div class="scene-tag">TRANSMISSION ENDED · CASE FILE 07</div><h2 style="font-size:34px;color:var(--cyan)">${title}</h2><p>${body}</p><div class="log">${sub}<br><br>CLUES RECOVERED: ${state.clues.length} · ACTIONS TAKEN: ${state.moves}</div><div style="margin-top:20px"><button class="primary" onclick="startGame()">PLAY AGAIN ↻</button></div><p style="font-size:12px;color:var(--muted);margin-top:14px">Try a different path. Your decisions change the fate of Vesper.</p>`;
+}
+</script>
+</body>
+</html>
